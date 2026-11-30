@@ -3,6 +3,7 @@ package com.itvedant.shopkart;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -27,7 +28,12 @@ public class SecurityConfiguration {
 	
 	@Autowired
 	private JwtTokenFilter jwtTokenFilter;
-	
+//	@Value - fetch the properties
+	@Value("${cors.allowed-origins}")
+    private String[] allowedOrigins;
+    @Value("${cors.allowed-methods}")
+    private String[] allowedMethods;
+    
 	@Bean
 	public PasswordEncoder encoder() {
 		return new BCryptPasswordEncoder();
@@ -36,8 +42,8 @@ public class SecurityConfiguration {
 	@Bean
 	public CorsConfigurationSource corsConfigurationSource() {
 	    CorsConfiguration config = new CorsConfiguration();
-	    config.setAllowedOrigins(List.of("http://localhost:5173"));
-	    config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE"));
+	    config.setAllowedOrigins(List.of(allowedOrigins));
+	    config.setAllowedMethods(List.of(allowedMethods));
 	    config.setAllowedHeaders(List.of("*"));
 	    config.setAllowCredentials(true);
 
@@ -52,7 +58,7 @@ public class SecurityConfiguration {
 		
 		http
 		.csrf(csrf->csrf.disable())
-		 .cors(Customizer.withDefaults())
+		.cors(Customizer.withDefaults())
 		.authorizeHttpRequests(auth -> 
 				auth.requestMatchers(HttpMethod.POST, "/products").hasRole("ADMIN")
 				.requestMatchers(HttpMethod.PUT, "/products/**").hasRole("ADMIN")
@@ -72,8 +78,8 @@ public class SecurityConfiguration {
 	}
 	
 	// db login, 
-	@Autowired
-	private MyUserDetailsService myUserDetailsService;
+//	@Autowired
+//	private MyUserDetailsService myUserDetailsService;
 	
 	
 	@Bean

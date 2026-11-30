@@ -48,7 +48,7 @@ public class JwtTokenUtil {
 			    .issuedAt(new Date())
 			    .expiration(new Date(System.currentTimeMillis() + (60 * 60 * 1000))) // 1 hour
 			    .signWith(key)
-			    .compact();	
+			    .compact();	// encode
 	}
 	
 	public String getUserid(String token) {
@@ -68,7 +68,7 @@ public class JwtTokenUtil {
 	            .parseSignedClaims(token) // Replaces parseClaimsJws(token)
 	            .getPayload(); // Replaces getBody()
 
-	    return (String)claims.get("username");
+	    return (String)claims.get("email");
 	}
 	
 	public boolean validate(String token) {

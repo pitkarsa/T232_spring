@@ -6,6 +6,5 @@ import org.springframework.data.rest.core.config.Projection;
 public interface CartProjection {
 	public int getId() ;
 	public int getQuantity() ;
-	public ProductProjection getProduct() ;
-	
+	public ProductProjection getProduct() ;	
 }

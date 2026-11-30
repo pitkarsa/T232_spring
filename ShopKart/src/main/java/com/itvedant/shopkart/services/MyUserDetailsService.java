@@ -23,6 +23,7 @@ public class MyUserDetailsService implements UserDetailsService {
 	@Transactional
 	public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
 		// db, get the user based on email
+		System.out.println("Logged in user email:"+email);
 		User dbUser = userRepository.findByEmail(email)
 				.orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST,"Please enter the valid email address"));
 		// we need to create the UserDetails object... 
