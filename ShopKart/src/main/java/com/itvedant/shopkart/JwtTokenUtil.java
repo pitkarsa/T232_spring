@@ -5,7 +5,10 @@ import java.util.Date;
 
 import javax.crypto.SecretKey;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.stereotype.Component;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.itvedant.shopkart.models.User;
 
@@ -46,7 +49,7 @@ public class JwtTokenUtil {
 			    // 3. Metadata and security
 			    .issuer(jwtIssuer)
 			    .issuedAt(new Date())
-			    .expiration(new Date(System.currentTimeMillis() + (60 * 60 * 1000))) // 1 hour
+			    .expiration(new Date(System.currentTimeMillis() + (2 * 60 * 1000))) // 2 Minutes
 			    .signWith(key)
 			    .compact();	// encode
 	}
@@ -72,6 +75,8 @@ public class JwtTokenUtil {
 	}
 	
 	public boolean validate(String token) {
+		String errorMessage="";
+		
 		try {
 	        Jwts.parser()
 	            .verifyWith(key)             // Replaces setSigningKey(key)
@@ -80,20 +85,26 @@ public class JwtTokenUtil {
 	        return true;
 	    }
 		catch (SignatureException e) {
-			System.out.println("Invalid Jwt signature - %s"+e.getMessage());
+//			System.out.println("Invalid Jwt signature - %s"+e.getMessage());
+			errorMessage = "Invalid Jwt signature";
 		}
 		catch (MalformedJwtException e) {
-			System.out.println("Invalid Jwt token - %s"+e.getMessage());
+//			System.out.println("Invalid Jwt token - %s"+e.getMessage());
+			errorMessage = "Invalid Jwt token";
 		}
 		catch (ExpiredJwtException e) {
-			System.out.println("Expired Jwt token - %s"+e.getMessage());
+//			System.out.println("Expired Jwt token - %s"+e.getMessage());
+			errorMessage = "Expired Jwt token";
 		}
 		catch (UnsupportedJwtException e) {
-			System.out.println("Unsupported Jwt token - %s"+e.getMessage());
+//			System.out.println("Unsupported Jwt token - %s"+e.getMessage());
+			errorMessage = "Unsupported Jwt token";
 		}
 		catch (IllegalArgumentException e) {
-			System.out.println("Jwt claims string is empty - %s"+e.getMessage());
+//			System.out.println("Jwt claims string is empty - %s"+e.getMessage());
+			errorMessage = "Jwt claims string is empty";
 		}
-		return false;
+		throw new ResponseStatusException(HttpStatus.BAD_REQUEST, errorMessage);
+//		return false;
 	}
 }
