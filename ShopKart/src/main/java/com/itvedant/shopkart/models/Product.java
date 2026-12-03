@@ -2,6 +2,8 @@ package com.itvedant.shopkart.models;
 
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -19,6 +21,7 @@ public class Product {
 	private String imagePath;
 	private String description;
 	
+	@JsonIgnore
 	@OneToMany(mappedBy = "product")
 	private List<Cart> allCart;
 		
